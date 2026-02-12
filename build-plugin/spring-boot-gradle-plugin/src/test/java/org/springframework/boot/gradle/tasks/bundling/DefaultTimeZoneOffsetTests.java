@@ -34,11 +34,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 class DefaultTimeZoneOffsetTests {
 
 	/**
-	 * gh-21005: 验证不同时区下调用 DefaultTimeZoneOffset.removeFrom(long) 方法返回值转换为 DOS 时间后结果一致。
-	 * 核心目的：确保跨时区场景下时间偏移计算的一致性，避免因时区差异导致 DOS 时间计算错误。
+	 * gh-21005: Verify that the result of calling
+	 * {@link DefaultTimeZoneOffset#removeFrom(long)} in different time zones is consistent
+	 * when converted to a DOS time.
+	 * <p>
+	 * Core purpose: Ensure consistency of time offset calculation across different time
+	 * zones to avoid DOS time calculation errors due to time zone differences.
 	 */
 	@Test
-	void removeFrom_shouldReturnSameDosTimeAcrossDifferentTimeZones() {
+	void removeFromShouldReturnSameDosTimeAcrossDifferentTimeZones() {
 		long time = OffsetDateTime.of(2000, 1, 1, 0, 0, 0, 0, ZoneOffset.UTC).toInstant().toEpochMilli();
 		TimeZone timeZone1 = TimeZone.getTimeZone("GMT");
 		TimeZone timeZone2 = TimeZone.getTimeZone("GMT+8");
@@ -53,11 +57,14 @@ class DefaultTimeZoneOffsetTests {
 	}
 
 	/**
-	 * 验证调用 DefaultTimeZoneOffset.removeFrom(long) 方法在指定时区下返回正确的偏移后时间。
-	 * 测试场景：使用 GMT+8 时区，验证移除时区偏移后的结果不等于原始时间，且等于预期值。
+	 * Verify that calling {@link DefaultTimeZoneOffset#removeFrom(long)} returns the correct
+	 * offset time in a specified time zone.
+	 * <p>
+	 * Test scenario: Using the GMT+8 time zone, verify that the result after removing the
+	 * time zone offset is not equal to the original time and equals the expected value.
 	 */
 	@Test
-	void removeFrom_withFileTime_shouldReturnCorrectValueInTimeZone() {
+	void removeFromWithFileTimeShouldReturnCorrectValueInTimeZone() {
 		long time = OffsetDateTime.of(2000, 1, 1, 0, 0, 0, 0, ZoneOffset.UTC).toInstant().toEpochMilli();
 		long result = new DefaultTimeZoneOffset(TimeZone.getTimeZone("GMT+8")).removeFrom(time);
 		assertThat(result).isNotEqualTo(time).isEqualTo(946656000000L);
